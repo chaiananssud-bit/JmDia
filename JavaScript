@@ -1,0 +1,30 @@
+async function confirmPayment() {
+        const fileInput = document.getElementById('screenshot');
+        if(!fileInput.files[0]) return alert("ငွေလွှဲပြေစာ Screenshot တင်ပေးပါဦး");
+
+        const orderData = {
+            id: document.getElementById('gameId').value,
+            server: document.getElementById('serverId').value,
+            item: selectedProduct,
+            price: selectedPrice
+        };
+
+        try {
+            // Backend (api/bot.js) ဆီသို့ Data လှမ်းပို့ခြင်း
+            const response = await fetch('/api/bot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data: JSON.stringify(orderData) })
+            });
+
+            if (response.ok) {
+                alert("အော်ဒါတင်ခြင်း အောင်မြင်ပါသည်။ ကျေးဇူးပြု၍ Screenshot ကို Bot Chat ထဲတွင် ထပ်မံပေးပို့ပေးပါ။");
+                tg.close();
+            } else {
+                alert("Error: အော်ဒါတင်ခြင်း မအောင်မြင်ပါ။");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Connection Error ဖြစ်နေပါသည်။");
+        }
+    }
